@@ -3,41 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexusTech - Soluciones Digitales del Futuro</title>
+  <title>TikTok Ads Mastery 2026 | Domina el Algoritmo</title>
   
-  <!-- Fuente Google Fonts (Inter) -->
+  <!-- Fuente Google Fonts (Plus Jakarta Sans & Montserrat) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================
-       1. VARIABLES CSS & RESET
+       1. VARIABLES CSS Y ESTILOS BASE
        ========================================== */
     :root {
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --bg-dark: #0f172a;
-      --card-bg: rgba(30, 41, 59, 0.7);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-glow: rgba(99, 102, 241, 0.25);
-      --border-color: rgba(255, 255, 255, 0.1);
+      --bg-dark: #07070a;
+      --bg-card: #111116;
+      --bg-card-hover: #181820;
+      --red-primary: #ff003c;
+      --red-hover: #d60032;
+      --red-glow: rgba(255, 0, 60, 0.35);
+      --red-border: rgba(255, 0, 60, 0.2);
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Temas para interactividad JS */
-    body.alt-theme {
-      --primary: #ec4899;
-      --primary-hover: #db2777;
-      --accent-glow: rgba(236, 72, 153, 0.25);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -47,179 +45,271 @@
       overflow-x: hidden;
     }
 
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
     /* ==========================================
-       2. NAVEGACIÓN
+       2. BANNER DE URGENCIA (TOP BAR)
+       ========================================== */
+    .top-bar {
+      background: linear-gradient(90deg, #ff003c, #990024);
+      color: #fff;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      box-shadow: 0 2px 15px rgba(255, 0, 60, 0.4);
+    }
+
+    .countdown-timer {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.2rem 0.8rem;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================
+       3. NAVEGACIÓN
        ========================================== */
     .navbar {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(7, 7, 10, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.5rem 5%;
-      position: fixed;
-      top: 0;
-      width: 100%;
-      backdrop-filter: blur(12px);
-      background: rgba(15, 23, 42, 0.8);
-      border-bottom: 1px solid var(--border-color);
-      z-index: 1000;
     }
 
     .logo {
       font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #fff, var(--primary));
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--red-primary);
+      text-shadow: 0 0 10px var(--red-glow);
+    }
+
+    /* ==========================================
+       4. SECCIÓN HERO
+       ========================================== */
+    .hero {
+      padding: 5rem 0 6rem;
+      position: relative;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 70%);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 0, 60, 0.1);
+      border: 1px solid var(--red-primary);
+      color: var(--red-primary);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 15px var(--red-glow);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      font-weight: 900;
+    }
+
+    .hero h1 span {
+      color: var(--red-primary);
+      background: linear-gradient(180deg, #ff3366 0%, #ff003c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    /* ==========================================
-       3. SECCIÓN HERO
-       ========================================== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 8rem 1rem 4rem;
-      position: relative;
-      background: radial-gradient(circle at 50% 30%, var(--accent-glow) 0%, transparent 60%);
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      padding: 0.5rem 1rem;
-      border-radius: 50px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      display: inline-block;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 800;
-      line-height: 1.1;
-      max-width: 900px;
-      margin-bottom: 1.5rem;
-      letter-spacing: -1px;
-    }
-
     .hero p {
-      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
       color: var(--text-muted);
-      max-width: 600px;
-      margin-bottom: 2.5rem;
+      max-width: 750px;
+      margin: 0 auto 2.5rem;
     }
 
     /* Botones */
-    .btn-container {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn {
-      padding: 0.875rem 1.75rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      border: none;
-      transition: var(--transition);
-    }
-
     .btn-primary {
-      background-color: var(--primary);
+      display: inline-block;
+      background: var(--red-primary);
       color: #fff;
-      box-shadow: 0 4px 20px var(--accent-glow);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 1.2rem 2.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 30px var(--red-glow);
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
     }
 
     .btn-primary:hover {
-      background-color: var(--primary-hover);
-      transform: translateY(-2px);
+      background: var(--red-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 0 45px rgba(255, 0, 60, 0.6);
     }
 
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
+    /* Video / Mockup Placeholder */
+    .video-container {
+      margin-top: 3.5rem;
+      position: relative;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 16px;
+      border: 1px solid var(--red-border);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255, 0, 60, 0.15);
+      background: var(--bg-card);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    .btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      transform: translateY(-2px);
+    .play-btn {
+      width: 80px;
+      height: 80px;
+      background: var(--red-primary);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 25px var(--red-glow);
+      transition: var(--transition);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .play-btn::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 20px solid #fff;
+      margin-left: 4px;
     }
 
     /* ==========================================
-       4. SECCIÓN FEATURES (GRID RESPONSIVO)
+       5. ESTADÍSTICAS / MÉTRICAS
        ========================================== */
-    .features {
-      padding: 6rem 5%;
-      max-width: 1200px;
-      margin: 0 auto;
+    .stats-section {
+      padding: 3rem 0;
+      background: #0d0d12;
+      border-y: 1px solid rgba(255,255,255,0.05);
     }
 
-    .section-title {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 2.8rem;
+      color: var(--red-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       6. MÓDULOS DEL CURSO
+       ========================================== */
+    .modules-section {
+      padding: 6rem 0;
+    }
+
+    .section-header {
       text-align: center;
       margin-bottom: 4rem;
     }
 
-    .section-title h2 {
-      font-size: 2.25rem;
-      margin-bottom: 0.5rem;
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
     }
 
-    .features-grid {
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      padding: 2.5rem;
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
+      background: var(--bg-card);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 2rem;
       transition: var(--transition);
+      position: relative;
     }
 
     .card:hover {
       transform: translateY(-5px);
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: var(--red-primary);
+      box-shadow: 0 10px 30px rgba(255, 0, 60, 0.15);
+      background: var(--bg-card-hover);
     }
 
     .card-icon {
       font-size: 2rem;
       margin-bottom: 1rem;
       display: inline-block;
+      background: rgba(255, 0, 60, 0.1);
+      padding: 0.8rem;
+      border-radius: 8px;
+      color: var(--red-primary);
     }
 
     .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
     }
 
     .card p {
@@ -228,112 +318,380 @@
     }
 
     /* ==========================================
-       5. FOOTER
+       7. TESTIMONIOS Y RESULTADOS
        ========================================== */
-    footer {
-      text-align: center;
-      padding: 3rem 1rem;
-      border-top: 1px solid var(--border-color);
-      color: var(--text-muted);
-      font-size: 0.875rem;
+    .testimonials-section {
+      padding: 6rem 0;
+      background: #0a0a0e;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 12px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .user-details h4 {
+      font-size: 1rem;
+    }
+
+    .user-details span {
+      font-size: 0.8rem;
+      color: var(--red-primary);
     }
 
     /* ==========================================
-       6. ADAPTACIÓN MÓVIL
+       8. TABLA DE PRECIOS / CTA FINAL
        ========================================== */
+    .pricing-section {
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .pricing-card {
+      background: linear-gradient(180deg, #16161f 0%, #0c0c10 100%);
+      border: 2px solid var(--red-primary);
+      border-radius: 20px;
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      box-shadow: 0 0 50px var(--red-glow);
+      position: relative;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red-primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.4rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .price {
+      font-size: 3.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 1.5rem 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .price span {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+    }
+
+    .features-list {
+      list-style: none;
+      text-align: left;
+      margin: 2rem 0;
+    }
+
+    .features-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #ddd;
+    }
+
+    .features-list li::before {
+      content: "✓";
+      color: var(--red-primary);
+      font-weight: bold;
+    }
+
+    /* ==========================================
+       9. FAQS (DESPLEGABLE)
+       ========================================== */
+    .faq-section {
+      padding: 4rem 0 6rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      padding: 0 1.2rem 1.2rem;
+      color: var(--text-muted);
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-question {
+      color: var(--red-primary);
+    }
+
+    /* ==========================================
+       10. FOOTER
+       ========================================== */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 3rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsivo */
     @media (max-width: 768px) {
-      .nav-links {
-        display: none; /* Simplificado para producción simple */
-      }
-      .btn-container {
-        flex-direction: column;
-        width: 100%;
-      }
-      .btn {
-        width: 100%;
-      }
+      .hero { padding: 3rem 0; }
+      .pricing-card { padding: 2.5rem 1.2rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navegación -->
+  <!-- Top Bar / Urgencia -->
+  <div class="top-bar">
+    <span>🔥 LA OFERTA EXPIRA EN:</span>
+    <span class="countdown-timer" id="timer">14:59</span>
+  </div>
+
+  <!-- Navbar -->
   <nav class="navbar">
-    <div class="logo">NexusTech</div>
-    <ul class="nav-links">
-      <li><a href="#caracteristicas">Características</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
+    <div class="container nav-container">
+      <div class="logo">TIKTOK<span>ADS</span></div>
+      <a href="#precio" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Inscribirme</a>
+    </div>
   </nav>
 
-  <!-- Hero / Encabezado -->
+  <!-- Hero Section -->
   <header class="hero">
-    <span class="badge">🚀 Nueva versión 2.0 disponible</span>
-    <h1>Lleva tus proyectos al siguiente nivel</h1>
-    <p>Construimos interfaces modernas, rápidas y totalmente adaptadas a las necesidades de tu negocio. Aumenta la velocidad de desarrollo hoy mismo.</p>
-    
-    <div class="btn-container">
-      <button class="btn btn-primary" id="ctaBtn">Probar Gratis</button>
-      <button class="btn btn-secondary" id="themeBtn">🎨 Cambiar Color</button>
+    <div class="container">
+      <span class="badge">PROGRAMA ACELERADOR 2026</span>
+      <h1>Aprende a Escalar Ventas con <span>TikTok Ads</span></h1>
+      <p>Convierte vistas en ingresos diarios. La guía definitiva para dominar el algoritmo, crear anuncios virales y estructurar campañas altamente rentables.</p>
+      
+      <a href="#precio" class="btn-primary">¡Quiero Acceso Inmediato!</a>
+
+      <!-- Video Placeholder -->
+      <div class="video-container" id="videoBox">
+        <div class="play-btn"></div>
+      </div>
     </div>
   </header>
 
-  <!-- Sección de Características -->
-  <section class="features" id="caracteristicas">
-    <div class="section-title">
-      <h2>¿Por qué elegirnos?</h2>
-      <p style="color: var(--text-muted);">Diseñado desde cero para la mejor experiencia posible</p>
+  <!-- Métricas -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <div class="stat-card">
+        <h3 class="counter" data-target="15000">0</h3>
+        <p>Alumnos Graduados</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="4">0</h3>
+        <p>ROAS Promedio Alcanzado</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="100">0</h3>
+        <p>Plantillas de Guiones Viral</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Módulos del Curso -->
+  <section class="modules-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Lo Que Aprenderás</h2>
+        <p>Un sistema paso a paso diseñado para llevarte de 0 a resultados reales.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>Creación de Contenido Viral</h3>
+          <p>Estructuras y hooks exactos para captar la atención en los primeros 3 segundos y multiplicar tu CTR.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Segmentación y Pixel</h3>
+          <p>Aprende a configurar el Pixel de TikTok correctamente y encontrar a tu cliente ideal dispuesto a comprar.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3>Escalamiento Vertical y Horizontal</h3>
+          <p>Pasa de presupuestos bajos a miles de dólares diarios en ventas sin arruinar tus métricas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Casos de Éxito</h2>
+        <p>Nuestros estudiantes están obteniendo estos resultados hoy.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="testimonial-card">
+          <div class="user-info">
+            <div class="avatar">CR</div>
+            <div class="user-details">
+              <h4>Carlos R.</h4>
+              <span>E-commerce Owner</span>
+            </div>
+          </div>
+          <p>"Pasé de generar $50/día a más de $1,200/día en tan solo dos semanas aplicando la estructura de anuncios virales."</p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="user-info">
+            <div class="avatar">MA</div>
+            <div class="user-details">
+              <h4>María A.</h4>
+              <span>Creadora de Contenido</span>
+            </div>
+          </div>
+          <p>"El módulo de guiones publicitarios vale 10 veces más que el costo del curso. Mis campañas ahora se pagan solas."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Precio y Oferta -->
+  <section class="pricing-section" id="precio">
+    <div class="container">
+      <div class="pricing-card">
+        <div class="popular-tag">Oferta por Tiempo Limitado</div>
+        <h2>TikTok Ads Mastery</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Acceso de por vida + Actualizaciones</p>
+
+        <div class="price">$47 <span>$197</span></div>
+
+        <ul class="features-list">
+          <li>Acceso a más de 45 lecciones en HD</li>
+          <li>Plantillas de guiones de anuncios probados</li>
+          <li>Estrategia de retargeting de alto ROAS</li>
+          <li>Grupo privado de soporte en Discord</li>
+          <li>Garantía incondicional de 7 días</li>
+        </ul>
+
+        <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="checkout()">¡Inscribirme Ahora!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes -->
+  <section class="faq-section container">
+    <div class="section-header">
+      <h2>Preguntas Frecuentes</h2>
     </div>
 
-    <div class="features-grid">
-      <div class="card">
-        <div class="card-icon">⚡</div>
-        <h3>Ultra Rápido</h3>
-        <p>Optimizado para tiempos de carga mínimos y un rendimiento de 100 en Lighthouse.</p>
-      </div>
+    <div class="faq-item">
+      <div class="faq-question">¿Necesito experiencia previa? <span>+</span></div>
+      <div class="faq-answer">No, el curso está diseñado desde el nivel principiante hasta avanzado.</div>
+    </div>
 
-      <div class="card">
-        <div class="card-icon">📱</div>
-        <h3>100% Responsivo</h3>
-        <p>Se adapta perfectamente a pantallas de cualquier tamaño, desde móviles hasta ultra-wide.</p>
-      </div>
+    <div class="faq-item">
+      <div class="faq-question">¿Cuándo obtengo acceso al curso? <span>+</span></div>
+      <div class="faq-answer">Inmediatamente después de realizar tu pago recibirás un correo con tus accesos.</div>
+    </div>
 
-      <div class="card">
-        <div class="card-icon">🛡️</div>
-        <h3>Código Limpio</h3>
-        <p>Estructura moderna y mantenible, fácil de escalar según tus requisitos.</p>
-      </div>
+    <div class="faq-item">
+      <div class="faq-question">¿Qué pasa si no estoy satisfecho? <span>+</span></div>
+      <div class="faq-answer">Ofrecemos una garantía de reembolso del 100% durante los primeros 7 días sin preguntas.</div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 NexusTech. Creado para ser rápido, limpio y responsivo.</p>
+    <div class="container">
+      <p>&copy; 2026 TikTok Ads Mastery. Todos los derechos reservados.</p>
+    </div>
   </footer>
 
   <!-- ==========================================
-       7. JAVASCRIPT
-       ========================================== -->
+       11. JAVASCRIPT INTERACTIVO
+       ========================================== */
+  -->
   <script>
-    // Evento 1: Alerta interactiva en el botón de llamado a la acción
-    const ctaBtn = document.getElementById('ctaBtn');
-    
-    ctaBtn.addEventListener('click', () => {
-      // Cambio temporal de texto y alerta
-      const originalText = ctaBtn.textContent;
-      ctaBtn.textContent = "¡Cargando...!";
-      
-      setTimeout(() => {
-        alert("🎉 ¡Gracias por tu interés! Te has registrado correctamente.");
-        ctaBtn.textContent = originalText;
-      }, 300);
+    // 1. Contador Regresivo de Oferta
+    let duration = 15 * 60; // 15 minutos en segundos
+    const timerDisplay = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+      let minutes = Math.floor(duration / 60);
+      let seconds = duration % 60;
+
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      seconds = seconds < 10 ? '0' + seconds : seconds;
+
+      timerDisplay.textContent = `${minutes}:${seconds}`;
+
+      if (--duration < 0) {
+        duration = 15 * 60; // Reinicia para simulación de urgencia continua
+      }
+    }, 1000);
+
+    // 2. Acordeón de FAQs
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
     });
 
-    // Evento 2: Cambio dinámico de acento de color en toda la página
-    const themeBtn = document.getElementById('themeBtn');
-    
-    themeBtn.addEventListener('click', () => {
-      document.body.classList.toggle('alt-theme');
+    // 3. Simulación de Checkout
+    function checkout() {
+      alert("🚀 Redirigiendo a la pasarela de pago segura...");
+    }
+
+    // 4. Click en Video Placeholder
+    document.getElementById('videoBox').addEventListener('click', function() {
+      this.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
     });
   </script>
 </body>

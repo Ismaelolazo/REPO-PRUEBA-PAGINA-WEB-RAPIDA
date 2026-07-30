@@ -3,26 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TikTok Ads Mastery Pro 2026 | Sistema de Escalamiento</title>
+  <title>TikTok Ads Mastery Pro 3D | Next-Gen Experience</title>
   
-  <!-- Fuentes Google -->
+  <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- GSAP para Animaciones de Alto Rendimiento -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Three.js para Renders 3D en WebGL -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
   <style>
     /* ==========================================
-       1. VARIABLES CSS Y ESTILOS BASE
+       1. VARIABLES Y ESTILOS BASE 3D
        ========================================== */
     :root {
-      --bg-dark: #07070a;
-      --bg-card: #111116;
-      --bg-card-hover: #181820;
+      --bg-dark: #050508;
+      --bg-card: rgba(17, 17, 22, 0.7);
       --red-primary: #ff003c;
       --red-hover: #d60032;
-      --red-glow: rgba(255, 0, 60, 0.35);
-      --red-border: rgba(255, 0, 60, 0.25);
-      --green-success: #00e676;
+      --red-glow: rgba(255, 0, 60, 0.5);
+      --red-border: rgba(255, 0, 60, 0.3);
       --text-main: #ffffff;
       --text-muted: #a1a1aa;
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -35,18 +40,14 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
-      line-height: 1.6;
       overflow-x: hidden;
+      cursor: default;
     }
 
-    h1, h2, h3, h4 {
+    h1, h2, h3 {
       font-family: 'Montserrat', sans-serif;
       text-transform: uppercase;
       letter-spacing: -0.5px;
@@ -56,9 +57,22 @@
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Banner Urgencia */
+    /* Canvas de WebGL / Three.js de Fondo */
+    #webgl-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Top Bar Urgencia */
     .top-bar {
       background: linear-gradient(90deg, #ff003c, #990024);
       color: #fff;
@@ -73,22 +87,17 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 15px rgba(255, 0, 60, 0.4);
+      box-shadow: 0 2px 20px var(--red-glow);
     }
 
-    .countdown-timer {
-      background: rgba(0, 0, 0, 0.4);
-      padding: 0.2rem 0.8rem;
-      border-radius: 4px;
-      letter-spacing: 1px;
-    }
-
-    /* Navbar */
+    /* Navbar Glassmorphism */
     .navbar {
       padding: 1.2rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      background: rgba(7, 7, 10, 0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(5, 5, 8, 0.6);
+      backdrop-filter: blur(15px);
+      position: relative;
+      z-index: 100;
     }
 
     .nav-container {
@@ -98,151 +107,150 @@
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 900;
-      color: #fff;
     }
 
     .logo span {
       color: var(--red-primary);
-      text-shadow: 0 0 10px var(--red-glow);
+      text-shadow: 0 0 15px var(--red-glow);
     }
 
-    /* Buttons */
-    .btn-primary {
-      display: inline-block;
-      background: var(--red-primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      padding: 1.1rem 2.2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      text-transform: uppercase;
-      box-shadow: 0 0 30px var(--red-glow);
-      transition: var(--transition);
-      border: none;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn-primary:hover {
-      background: var(--red-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 0 45px rgba(255, 0, 60, 0.6);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 1.1rem 2.2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--red-primary);
-      background: rgba(255,0,60,0.1);
-    }
-
-    /* Hero */
+    /* Hero Section */
     .hero {
-      padding: 4rem 0;
-      background: radial-gradient(circle at 50% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 70%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
+      min-height: 85vh;
+      display: flex;
       align-items: center;
+      padding: 4rem 0;
+      position: relative;
+      z-index: 2;
     }
 
-    .badge {
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .badge-3d {
       display: inline-block;
-      background: rgba(255, 0, 60, 0.1);
+      background: rgba(255, 0, 60, 0.15);
       border: 1px solid var(--red-primary);
       color: var(--red-primary);
-      padding: 0.4rem 1.2rem;
+      padding: 0.5rem 1.5rem;
       border-radius: 50px;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 1.5rem;
+      box-shadow: 0 0 20px var(--red-glow);
+      backdrop-filter: blur(5px);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4vw, 3.8rem);
-      line-height: 1.1;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      line-height: 1.05;
       margin-bottom: 1.5rem;
       font-weight: 900;
     }
 
     .hero h1 span {
       color: var(--red-primary);
-      background: linear-gradient(180deg, #ff3366 0%, #ff003c 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px var(--red-glow);
     }
 
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       color: var(--text-muted);
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      max-width: 650px;
     }
 
-    .hero-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    /* Lead Magnet / Video Clase Bloqueada */
-    .video-gate-card {
-      background: var(--bg-card);
-      border: 1px solid var(--red-border);
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
+    /* Botón Interactivo Neón */
+    .btn-3d {
+      display: inline-block;
+      background: var(--red-primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 1.2rem 2.8rem;
+      border-radius: 12px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 30px var(--red-glow);
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
     }
 
-    .video-preview-box {
-      width: 100%;
-      height: 220px;
-      background: #1a1a24;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 1.5rem;
+    .btn-3d:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 0 50px rgba(255, 0, 60, 0.8);
+      background: var(--red-hover);
+    }
+
+    /* Tarjetas con Efecto Tilt / Parallax 3D */
+    .features-section {
+      padding: 6rem 0;
       position: relative;
-      border: 1px dashed var(--red-border);
+      z-index: 2;
     }
 
-    .lock-icon {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
     }
 
-    /* Calculator Section */
-    .calculator-section {
-      padding: 5rem 0;
-      background: #0a0a0f;
-    }
-
-    .calc-card {
+    .tilt-card {
       background: var(--bg-card);
       border: 1px solid var(--red-border);
       border-radius: 20px;
       padding: 2.5rem;
-      max-width: 900px;
-      margin: 0 auto;
+      backdrop-filter: blur(12px);
+      transition: transform 0.1s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--red-primary);
+      box-shadow: 0 15px 35px rgba(255, 0, 60, 0.2);
+    }
+
+    .card-icon-3d {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      transform: translateZ(30px);
+    }
+
+    .tilt-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      transform: translateZ(20px);
+    }
+
+    .tilt-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transform: translateZ(10px);
+    }
+
+    /* Calculadora Estilizada 3D */
+    .calculator-section {
+      padding: 6rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .calc-card-3d {
+      background: var(--bg-card);
+      border: 1px solid var(--red-border);
+      border-radius: 24px;
+      padding: 3rem;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
     }
 
     .calc-grid {
@@ -252,7 +260,7 @@
       margin-top: 2rem;
     }
 
-    .calc-group { margin-bottom: 1.5rem; }
+    .calc-group { margin-bottom: 1.8rem; }
     .calc-group label {
       display: flex;
       justify-content: space-between;
@@ -266,425 +274,262 @@
       width: 100%;
       height: 8px;
       border-radius: 5px;
-      background: #222;
+      background: #111;
       accent-color: var(--red-primary);
       cursor: pointer;
     }
 
-    .calc-results {
-      background: rgba(255, 0, 60, 0.05);
+    .calc-results-3d {
+      background: rgba(255, 0, 60, 0.08);
       border: 1px solid var(--red-border);
-      border-radius: 12px;
-      padding: 1.8rem;
+      border-radius: 16px;
+      padding: 2rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.2rem;
+      gap: 1.5rem;
+      box-shadow: inset 0 0 20px rgba(255, 0, 60, 0.1);
     }
 
-    .res-box h4 { font-size: 0.85rem; color: var(--text-muted); }
-    .res-box .amount { font-size: 2.2rem; font-weight: 900; }
-    .res-box .amount.highlight { color: var(--red-primary); }
-
-    /* Checkout & Pricing */
-    .pricing-section {
-      padding: 5rem 0;
-      text-align: center;
-    }
-
-    .checkout-card {
-      background: var(--bg-card);
-      border: 2px solid var(--red-primary);
-      border-radius: 20px;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 3rem 2rem;
-      box-shadow: 0 0 50px var(--red-glow);
-    }
-
-    .price-tag {
-      font-size: 3.5rem;
+    .amount {
+      font-size: 2.5rem;
       font-weight: 900;
-      color: #fff;
-      margin: 1rem 0;
+      font-family: 'Montserrat', sans-serif;
     }
 
-    .price-tag span {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-
-    /* Form Inputs */
-    .form-group {
-      margin-bottom: 1.2rem;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-      color: var(--text-muted);
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      background: #09090d;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      color: #fff;
-      font-size: 0.95rem;
-      transition: var(--transition);
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--red-primary);
-      box-shadow: 0 0 10px var(--red-glow);
-    }
-
-    /* Modal Overlay */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 3000;
-      opacity: 0;
-      pointer-events: none;
-      transition: var(--transition);
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--red-border);
-      border-radius: 16px;
-      padding: 2.5rem;
-      width: 100%;
-      max-width: 480px;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 1rem;
-      right: 1.2rem;
-      font-size: 1.5rem;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    /* Notification Toast */
-    .toast-notification {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--red-border);
-      padding: 0.8rem 1.2rem;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-      z-index: 2000;
-      transform: translateY(150%);
-      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .toast-notification.show { transform: translateY(0); }
-
-    .toast-avatar {
-      width: 40px;
-      height: 40px;
-      background: var(--red-primary);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-    }
-
-    /* Spinner */
-    .spinner {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(255,255,255,0.3);
-      border-radius: 50%;
-      border-top-color: #fff;
-      animation: spin 0.8s ease-in-out infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .amount.highlight {
+      color: var(--red-primary);
+      text-shadow: 0 0 20px var(--red-glow);
     }
 
     footer {
       border-top: 1px solid rgba(255,255,255,0.05);
-      padding: 2.5rem 0;
+      padding: 3rem 0;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.85rem;
+      position: relative;
+      z-index: 2;
     }
 
     @media (max-width: 768px) {
-      .hero-grid, .calc-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Canvas WebGL Render 3D de Fondo -->
+  <canvas id="webgl-bg"></canvas>
+
   <!-- Top Bar -->
   <div class="top-bar">
-    <span>🔥 OFERTA Y CUPOS DISPONIBLES EXPIRAN EN:</span>
-    <span class="countdown-timer" id="timer">14:59</span>
+    <span>🔥 OFERTA 3D EXCLUSIVA EXPIRA EN:</span>
+    <span id="timer" style="background: rgba(0,0,0,0.4); padding: 0.2rem 0.6rem; border-radius: 4px;">14:59</span>
   </div>
 
   <!-- Navbar -->
   <nav class="navbar">
     <div class="container nav-container">
-      <div class="logo">TIKTOK<span>ADS</span></div>
-      <a href="#checkout" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Acceso Inmediato</a>
+      <div class="logo">TIKTOK<span>3D</span></div>
+      <a href="#calculadora" class="btn-3d" style="padding: 0.6rem 1.4rem; font-size: 0.85rem;">Simular Ventas</a>
     </div>
   </nav>
 
-  <!-- Hero Section con Lead Magnet Integration -->
+  <!-- Hero Section -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">SISTEMA COMPROBADO 2026</span>
-        <h1>Escala tu Negocio con <span>TikTok Ads</span></h1>
-        <p>Aprende a estructurar campañas rentables, dominar el algoritmo y crear anuncios virales que convierten desconocidos en clientes recurrentes.</p>
-        
-        <div class="hero-buttons">
-          <a href="#checkout" class="btn-primary">Comprar Ahora ($47)</a>
-          <button class="btn-secondary" onclick="openLeadModal()">Desbloquear Clase 1 Gratis</button>
-        </div>
-      </div>
-
-      <!-- Lead Magnet Card / Clase Bloqueada -->
-      <div class="video-gate-card">
-        <h3>Masterclass Exclusiva</h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">"Los 3 ganchos virales para duplicar tu CTR"</p>
-        
-        <div class="video-preview-box" id="videoContainer">
-          <div class="lock-icon">🔒</div>
-          <p style="font-size: 0.9rem; font-weight: 700;">Contenido Bloqueado</p>
-          <span style="font-size: 0.75rem; color: var(--text-muted);">Ingresa tu correo para ver la clase de 12 min</span>
-        </div>
-
-        <button class="btn-primary" style="width: 100%; font-size: 0.9rem;" onclick="openLeadModal()">Ver Clase Gratuita</button>
+    <div class="container">
+      <div class="hero-content gsap-hero">
+        <span class="badge-3d">EXPERIENCIA INMERSIVA 2026</span>
+        <h1>Domina el Algoritmo con <span>Anuncios Neón</span></h1>
+        <p>Aprende las estrategias de escalamiento visual de alto impacto que están dominando el feed de TikTok este año.</p>
+        <a href="#calculadora" class="btn-3d">Comenzar Ahora</a>
       </div>
     </div>
   </section>
 
-  <!-- Calculadora de ROI -->
+  <!-- Módulos con Tilt 3D y GSAP Scroll -->
+  <section class="features-section">
+    <div class="container">
+      <h2 style="text-align: center; font-size: 2.5rem;" class="gsap-title">Aceleración 3D de Campañas</h2>
+
+      <div class="cards-grid">
+        <div class="tilt-card gsap-card">
+          <div class="card-icon-3d">🚀</div>
+          <h3>Ganchos de Rápido Impacto</h3>
+          <p>Usa técnicas de edición inmersiva para capturar la atención del usuario en menos de 1.5 segundos.</p>
+        </div>
+
+        <div class="tilt-card gsap-card">
+          <div class="card-icon-3d">💎</div>
+          <h3>Escalamiento con IA</h3>
+          <p>Estructuras publicitarias impulsadas por algoritmos prediciendo audiencias de alto valor.</p>
+        </div>
+
+        <div class="tilt-card gsap-card">
+          <div class="card-icon-3d">🎯</div>
+          <h3>Pixel Tracking 3.0</h3>
+          <p>Atribución exacta de conversión directa evitando bloqueos de rastreo en dispositivos móviles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculadora ROI -->
   <section class="calculator-section" id="calculadora">
     <div class="container">
-      <div class="calc-card">
-        <h2 style="text-align: center; margin-bottom: 0.5rem;">Simulador de Retorno de Inversión</h2>
-        <p style="text-align: center; color: var(--text-muted);">Proyecta tus resultados mensuales estimando tu presupuesto.</p>
+      <div class="calc-card-3d gsap-calc">
+        <h2 style="text-align: center; margin-bottom: 0.5rem;">Simulador Interactivo de Retorno</h2>
+        <p style="text-align: center; color: var(--text-muted);">Proyecta tus ganancias estimadas en tiempo real.</p>
 
         <div class="calc-grid">
           <div>
             <div class="calc-group">
-              <label>Presupuesto Diario Ads: <span id="valBudget">$30 USD</span></label>
-              <input type="range" min="5" max="500" value="30" class="range-slider" id="inputBudget">
+              <label>Presupuesto Diario: <span id="valBudget">$50 USD</span></label>
+              <input type="range" min="10" max="500" value="50" class="range-slider" id="inputBudget">
             </div>
 
             <div class="calc-group">
-              <label>Precio de tu Producto: <span id="valTicket">$25 USD</span></label>
-              <input type="range" min="10" max="200" value="25" class="range-slider" id="inputTicket">
+              <label>Precio de Producto: <span id="valTicket">$35 USD</span></label>
+              <input type="range" min="10" max="200" value="35" class="range-slider" id="inputTicket">
             </div>
 
             <div class="calc-group">
-              <label>ROAS Estimado: <span id="valRoas">3.5x</span></label>
-              <input type="range" min="1.5" max="8" step="0.1" value="3.5" class="range-slider" id="inputRoas">
+              <label>ROAS Estimado: <span id="valRoas">4.0x</span></label>
+              <input type="range" min="1.5" max="8" step="0.1" value="4.0" class="range-slider" id="inputRoas">
             </div>
           </div>
 
-          <div class="calc-results">
-            <div class="res-box">
-              <h4>Ventas Mensuales Estimadas</h4>
-              <div class="amount" id="resSales">126 unidades</div>
+          <div class="calc-results-3d">
+            <div>
+              <h4 style="color: var(--text-muted); font-size: 0.85rem;">Ventas Proyectadas</h4>
+              <div class="amount" id="resSales">171 unidades</div>
             </div>
-            <div class="res-box">
-              <h4>Facturación Proyectada</h4>
-              <div class="amount highlight" id="resRevenue">$3,150 USD</div>
-            </div>
-            <div class="res-box">
-              <h4>Ganancia Neta Estimada</h4>
-              <div class="amount" id="resProfit">$2,250 USD</div>
+            <div>
+              <h4 style="color: var(--text-muted); font-size: 0.85rem;">Ingresos Netos Estimados</h4>
+              <div class="amount highlight" id="resRevenue">$6,000 USD</div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Checkout Nativo / Pasarela de Pago Integrada -->
-  <section class="pricing-section" id="checkout">
-    <div class="container">
-      <div class="checkout-card">
-        <span class="badge">ACCESO COMPLETO</span>
-        <h2>TikTok Ads Mastery Pro</h2>
-        <div class="price-tag">$47 <span>$197</span></div>
-
-        <form id="paymentForm" onsubmit="processPayment(event)">
-          <div class="form-group">
-            <label>Nombre Completo</label>
-            <input type="text" class="form-input" id="payName" placeholder="Juan Pérez" required>
-          </div>
-
-          <div class="form-group">
-            <label>Correo Electrónico (donde recibirás el acceso)</label>
-            <input type="email" class="form-input" id="payEmail" placeholder="juan@ejemplo.com" required>
-          </div>
-
-          <div class="form-group">
-            <label>Tarjeta de Crédito / Débito (Demo de Integración)</label>
-            <input type="text" class="form-input" id="payCard" placeholder="4532 •••• •••• 8892" required maxlength="19">
-          </div>
-
-          <button type="submit" class="btn-primary" id="payBtn" style="width: 100%; margin-top: 1rem;">
-            Pagar $47 y Obtener Acceso
-          </button>
-        </form>
-
-        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">
-          🔒 Pago encriptado de 256-bits. Garantía incondicional de 7 días.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MODAL CAPTURA DE LEADS (Lead Magnet) -->
-  <div class="modal-overlay" id="leadModal">
-    <div class="modal-content">
-      <span class="close-modal" onclick="closeLeadModal()">&times;</span>
-      <h3>Accede a la Clase Gratuita</h3>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
-        Ingresa tus datos para desbloquear la clase instantáneamente y enviarte las plantillas a tu correo.
-      </p>
-
-      <form id="leadForm" onsubmit="submitLead(event)">
-        <div class="form-group">
-          <label>Nombre</label>
-          <input type="text" class="form-input" id="leadName" placeholder="Tu nombre" required>
-        </div>
-
-        <div class="form-group">
-          <label>Correo Electrónico</label>
-          <input type="email" class="form-input" id="leadEmail" placeholder="tu@email.com" required>
-        </div>
-
-        <div class="form-group">
-          <label>Teléfono (WhatsApp)</label>
-          <input type="tel" class="form-input" id="leadPhone" placeholder="+52 55 1234 5678" required>
-        </div>
-
-        <button type="submit" class="btn-primary" id="leadBtn" style="width: 100%;">
-          Desbloquear Video Ahora
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Notification Toast -->
-  <div class="toast-notification" id="toast">
-    <div class="toast-avatar" id="toastAvatar">JL</div>
-    <div class="toast-text">
-      <h5 id="toastName">Jorge L. (México)</h5>
-      <p id="toastAction">Se acaba de inscribir al curso • hace 2 min</p>
-    </div>
-  </div>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 TikTok Ads Mastery Pro. Plataforma optimizada con integración de backend.</p>
+    <p>&copy; 2026 TikTok Ads Mastery 3D. Renderizado en WebGL & GSAP.</p>
   </footer>
 
   <!-- ==========================================
-       JAVASCRIPT FUNCIONAL DE NIVEL 2
+       JAVASCRIPT NIVEL 3 (THREE.JS + GSAP + TILT)
        ========================================== -->
   <script>
-    // 1. SISTEMA DE CAPTURA DE LEADS Y DESBLOQUEO DE VIDEO
-    const leadModal = document.getElementById('leadModal');
+    // 1. RENDERIZADO 3D CON THREE.JS (TOROIDE NEÓN INTERACTIVO)
+    const canvas = document.getElementById('webgl-bg');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
 
-    function openLeadModal() {
-      leadModal.classList.add('active');
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Geometría de Toroide (Donut Neón en 3D)
+    const geometry = new THREE.TorusGeometry(3.2, 0.8, 16, 100);
+    const material = new THREE.MeshBasicMaterial({
+      color: 0xff003c,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.25
+    });
+    const torus = new THREE.Mesh(geometry, material);
+    scene.add(torus);
+
+    camera.position.z = 6;
+
+    // Interacción con el movimiento del mouse
+    let mouseX = 0;
+    let mouseY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) - 0.5;
+      mouseY = (e.clientY / window.innerHeight) - 0.5;
+    });
+
+    // Bucle de Renderizado Animado
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+
+      // Rotación constante + reacción suave al mouse
+      torus.rotation.x += 0.003;
+      torus.rotation.y += 0.005;
+
+      torus.rotation.y += mouseX * 0.05;
+      torus.rotation.x += mouseY * 0.05;
+
+      renderer.render(scene, camera);
     }
+    animate3D();
 
-    function closeLeadModal() {
-      leadModal.classList.remove('active');
-    }
+    // Responsive Canvas
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
 
-    function submitLead(e) {
-      e.preventDefault();
-      const name = document.getElementById('leadName').value;
-      const email = document.getElementById('leadEmail').value;
-      const phone = document.getElementById('leadPhone').value;
-      const leadBtn = document.getElementById('leadBtn');
+    // 2. ANIMACIONES CON GSAP & SCROLLTRIGGER
+    gsap.registerPlugin(ScrollTrigger);
 
-      // Feedback visual de carga
-      leadBtn.innerHTML = '<span class="spinner"></span> Registrando...';
-      leadBtn.disabled = true;
+    // Entradas suaves Hero
+    gsap.from(".gsap-hero", {
+      duration: 1.2,
+      y: 60,
+      opacity: 0,
+      ease: "power3.out"
+    });
 
-      setTimeout(() => {
-        // Simular guardado de lead (Listo para enviar a la API de tu CRM/Backend)
-        const leadData = { name, email, phone, date: new Date().toISOString() };
-        localStorage.setItem('userLead', JSON.stringify(leadData));
+    // Animación de tarjetas al hacer scroll
+    gsap.from(".gsap-card", {
+      scrollTrigger: {
+        trigger: ".features-section",
+        start: "top 80%"
+      },
+      duration: 0.8,
+      y: 50,
+      opacity: 0,
+      stagger: 0.2,
+      ease: "back.out(1.7)"
+    });
 
-        leadBtn.innerHTML = '¡Desbloqueado!';
-        
-        setTimeout(() => {
-          closeLeadModal();
-          // Desbloquear video en la interfaz
-          const videoContainer = document.getElementById('videoContainer');
-          videoContainer.style.background = '#000';
-          videoContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>';
-          alert(`¡Excelente ${name}! Tu acceso a la clase ha sido activado y tus recursos enviados a ${email}.`);
-        }, 500);
-      }, 1500);
-    }
+    // Animación de Calculadora
+    gsap.from(".gsap-calc", {
+      scrollTrigger: {
+        trigger: ".calculator-section",
+        start: "top 75%"
+      },
+      duration: 1,
+      scale: 0.9,
+      opacity: 0,
+      ease: "power2.out"
+    });
 
-    // 2. PROCESAMIENTO SIMULADO DE PAGO (NATIVO/STRIPE/HOTMART)
-    function processPayment(e) {
-      e.preventDefault();
-      const payBtn = document.getElementById('payBtn');
-      const name = document.getElementById('payName').value;
-      const email = document.getElementById('payEmail').value;
+    // 3. EFECTO TILT 3D EN TARJETAS (SEGUIMIENTO DEL CURSOR)
+    const cards = document.querySelectorAll('.tilt-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
 
-      payBtn.innerHTML = '<span class="spinner"></span> Procesando Pago Seguro...';
-      payBtn.disabled = true;
+        card.style.transform = `rotateY(${x / 15}deg) rotateX(${-y / 15}deg) translateY(-5px)`;
+      });
 
-      setTimeout(() => {
-        payBtn.style.background = 'var(--green-success)';
-        payBtn.innerHTML = '✓ ¡Pago Exitoso!';
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `rotateY(0deg) rotateX(0deg) translateY(0px)`;
+      });
+    });
 
-        setTimeout(() => {
-          alert(`🎉 ¡Felicidades ${name}! Tu pago ha sido procesado. Hemos enviado las credenciales de acceso de la plataforma a ${email}.`);
-          payBtn.innerHTML = 'Pagar $47 y Obtener Acceso';
-          payBtn.style.background = 'var(--red-primary)';
-          payBtn.disabled = false;
-        }, 800);
-      }, 2000);
-    }
-
-    // 3. CALCULADORA DE ROI
+    // 4. LÓGICA DE CALCULADORA DE ROI
     const inputBudget = document.getElementById('inputBudget');
     const inputTicket = document.getElementById('inputTicket');
     const inputRoas = document.getElementById('inputRoas');
@@ -701,43 +546,20 @@
       const monthlyBudget = budget * 30;
       const monthlyRevenue = monthlyBudget * roas;
       const monthlySales = Math.floor(monthlyRevenue / ticket);
-      const monthlyProfit = monthlyRevenue - monthlyBudget;
 
       document.getElementById('resSales').textContent = `${monthlySales.toLocaleString()} unidades`;
       document.getElementById('resRevenue').textContent = `$${monthlyRevenue.toLocaleString('en-US', {maximumFractionDigits: 0})} USD`;
-      document.getElementById('resProfit').textContent = `$${monthlyProfit.toLocaleString('en-US', {maximumFractionDigits: 0})} USD`;
     }
 
     [inputBudget, inputTicket, inputRoas].forEach(i => i.addEventListener('input', calculateROI));
     calculateROI();
 
-    // 4. NOTIFICACIONES DE COMPRAS EN VIVO (TOASTS)
-    const buyers = [
-      { name: "Sonia M. (Colombia)", time: "hace 1 min", initials: "SM" },
-      { name: "David K. (Chile)", time: "hace 3 min", initials: "DK" },
-      { name: "Andrés P. (México)", time: "hace 5 min", initials: "AP" }
-    ];
-
-    const toast = document.getElementById('toast');
-    function showToast() {
-      const randomBuyer = buyers[Math.floor(Math.random() * buyers.length)];
-      document.getElementById('toastName').textContent = randomBuyer.name;
-      document.getElementById('toastAction').textContent = `Compró el acceso Pro • ${randomBuyer.time}`;
-      document.getElementById('toastAvatar').textContent = randomBuyer.initials;
-
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 4000);
-    }
-
-    setInterval(showToast, 10000);
-
-    // 5. TEMPORIZADOR DE CONVERSIÓN
+    // 5. TEMPORIZADOR
     let duration = 15 * 60;
-    const timerDisplay = document.getElementById('timer');
     setInterval(() => {
       let m = Math.floor(duration / 60);
       let s = duration % 60;
-      timerDisplay.textContent = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+      document.getElementById('timer').textContent = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
       if (--duration < 0) duration = 15 * 60;
     }, 1000);
   </script>

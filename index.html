@@ -1,20 +1,11 @@
-Aquí tienes la versión evolucionada a **Nivel 1**.
-
-He integrado los tres componentes dinámicos en un solo archivo `index.html`:
-
-1. **Calculadora de ROI Dinámica:** Permite al usuario ajustar su presupuesto diario y ROAS esperado mediante *sliders* de rango, calculando ventas e ingresos netos estimadamente en tiempo real.
-2. **Simulador / Feed Interactivo de TikTok:** Un teléfono celular interactivo donde el usuario puede deslizar o tocar botones para cambiar de video/caso de estudio.
-3. **Pop-ups de Prueba Social (Live Sales Feed):** Notificaciones dinámicas en la esquina inferior izquierda que simulan compras en tiempo real.
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TikTok Ads Mastery Pro 2026</title>
+  <title>TikTok Ads Mastery Pro 2026 | Sistema de Escalamiento</title>
   
-  <!-- Fuentes -->
+  <!-- Fuentes Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +22,7 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       --red-hover: #d60032;
       --red-glow: rgba(255, 0, 60, 0.35);
       --red-border: rgba(255, 0, 60, 0.25);
+      --green-success: #00e676;
       --text-main: #ffffff;
       --text-muted: #a1a1aa;
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -66,7 +58,7 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       padding: 0 1.5rem;
     }
 
-    /* Top Bar Urgencia */
+    /* Banner Urgencia */
     .top-bar {
       background: linear-gradient(90deg, #ff003c, #990024);
       color: #fff;
@@ -95,7 +87,7 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
     .navbar {
       padding: 1.2rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      background: rgba(7, 7, 10, 0.8);
+      background: rgba(7, 7, 10, 0.85);
       backdrop-filter: blur(10px);
     }
 
@@ -116,7 +108,47 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       text-shadow: 0 0 10px var(--red-glow);
     }
 
-    /* Hero Section Layout */
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: var(--red-primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 1.1rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 30px var(--red-glow);
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 0 45px rgba(255, 0, 60, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 1.1rem 2.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--red-primary);
+      background: rgba(255,0,60,0.1);
+    }
+
+    /* Hero */
     .hero {
       padding: 4rem 0;
       background: radial-gradient(circle at 50% 20%, rgba(255, 0, 60, 0.15) 0%, transparent 70%);
@@ -124,7 +156,7 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 3rem;
       align-items: center;
     }
@@ -139,7 +171,6 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 1.5rem;
-      box-shadow: 0 0 15px var(--red-glow);
     }
 
     .hero h1 {
@@ -162,131 +193,47 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       margin-bottom: 2rem;
     }
 
-    /* Botones */
-    .btn-primary {
-      display: inline-block;
-      background: var(--red-primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.1rem;
-      padding: 1.1rem 2.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      text-transform: uppercase;
-      box-shadow: 0 0 30px var(--red-glow);
-      transition: var(--transition);
-      border: none;
-      cursor: pointer;
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Lead Magnet / Video Clase Bloqueada */
+    .video-gate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--red-border);
+      border-radius: 16px;
+      padding: 2rem;
       text-align: center;
-    }
-
-    .btn-primary:hover {
-      background: var(--red-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 0 45px rgba(255, 0, 60, 0.6);
-    }
-
-    /* ==========================================
-       2. MOCKUP INTERACTIVO SIMULADOR TIKTOK
-       ========================================== */
-    .phone-mockup {
-      width: 100%;
-      max-width: 320px;
-      height: 580px;
-      margin: 0 auto;
-      background: #000;
-      border: 10px solid #222;
-      border-radius: 36px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 0 40px rgba(255, 0, 60, 0.25), 0 20px 40px rgba(0,0,0,0.8);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
     }
 
-    .phone-screen {
+    .video-preview-box {
       width: 100%;
-      height: 100%;
+      height: 220px;
+      background: #1a1a24;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 1.5rem 1rem;
-      background-size: cover;
-      background-position: center;
-      transition: background-image 0.4s ease-in-out;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.5rem;
       position: relative;
+      border: 1px dashed var(--red-border);
     }
 
-    .phone-screen::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
+    .lock-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
     }
 
-    .phone-content {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .tiktok-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: bold;
-    }
-
-    .tiktok-body {
-      margin-top: auto;
-      margin-bottom: 1rem;
-    }
-
-    .tiktok-author {
-      font-weight: 800;
-      font-size: 0.95rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .tiktok-desc {
-      font-size: 0.8rem;
-      color: #ddd;
-    }
-
-    .tiktok-controls {
-      display: flex;
-      gap: 0.5rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .phone-btn {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 0.5rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(5px);
-      transition: var(--transition);
-    }
-
-    .phone-btn:hover, .phone-btn.active {
-      background: var(--red-primary);
-      border-color: var(--red-primary);
-    }
-
-    /* ==========================================
-       3. CALCULADORA DE ROI
-       ========================================== */
+    /* Calculator Section */
     .calculator-section {
       padding: 5rem 0;
       background: #0a0a0f;
-      border-y: 1px solid var(--red-border);
     }
 
     .calc-card {
@@ -296,7 +243,6 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       padding: 2.5rem;
       max-width: 900px;
       margin: 0 auto;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     }
 
     .calc-grid {
@@ -306,28 +252,21 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       margin-top: 2rem;
     }
 
-    .calc-group {
-      margin-bottom: 1.8rem;
-    }
-
+    .calc-group { margin-bottom: 1.5rem; }
     .calc-group label {
       display: flex;
       justify-content: space-between;
       font-weight: 700;
       margin-bottom: 0.8rem;
-      font-size: 0.95rem;
     }
 
-    .calc-group label span {
-      color: var(--red-primary);
-    }
+    .calc-group label span { color: var(--red-primary); }
 
     .range-slider {
       width: 100%;
       height: 8px;
       border-radius: 5px;
       background: #222;
-      outline: none;
       accent-color: var(--red-primary);
       cursor: pointer;
     }
@@ -343,27 +282,111 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       gap: 1.2rem;
     }
 
-    .res-box h4 {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
+    .res-box h4 { font-size: 0.85rem; color: var(--text-muted); }
+    .res-box .amount { font-size: 2.2rem; font-weight: 900; }
+    .res-box .amount.highlight { color: var(--red-primary); }
+
+    /* Checkout & Pricing */
+    .pricing-section {
+      padding: 5rem 0;
+      text-align: center;
     }
 
-    .res-box .amount {
-      font-size: 2.2rem;
+    .checkout-card {
+      background: var(--bg-card);
+      border: 2px solid var(--red-primary);
+      border-radius: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      box-shadow: 0 0 50px var(--red-glow);
+    }
+
+    .price-tag {
+      font-size: 3.5rem;
       font-weight: 900;
-      font-family: 'Montserrat', sans-serif;
       color: #fff;
+      margin: 1rem 0;
     }
 
-    .res-box .amount.highlight {
-      color: var(--red-primary);
-      text-shadow: 0 0 15px var(--red-glow);
+    .price-tag span {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
     }
 
-    /* ==========================================
-       4. NOTIFICACIONES DE PRUEBA SOCIAL
-       ========================================== */
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: #09090d;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--red-primary);
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--red-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* Notification Toast */
     .toast-notification {
       position: fixed;
       bottom: 20px;
@@ -381,9 +404,7 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    .toast-notification.show {
-      transform: translateY(0);
-    }
+    .toast-notification.show { transform: translateY(0); }
 
     .toast-avatar {
       width: 40px;
@@ -394,53 +415,22 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 0.9rem;
     }
 
-    .toast-text h5 {
-      font-size: 0.85rem;
-      margin-bottom: 0.1rem;
+    /* Spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s ease-in-out infinite;
     }
 
-    .toast-text p {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
-
-    /* ==========================================
-       5. FAQS & FOOTER
-       ========================================== */
-    .faq-section {
-      padding: 5rem 0;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .faq-item {
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.05);
-      margin-bottom: 1rem;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .faq-question {
-      padding: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .faq-answer {
-      padding: 0 1.2rem 1.2rem;
-      color: var(--text-muted);
-      display: none;
-      font-size: 0.95rem;
-    }
-
-    .faq-item.active .faq-answer { display: block; }
-    .faq-item.active .faq-question { color: var(--red-primary); }
 
     footer {
       border-top: 1px solid rgba(255,255,255,0.05);
@@ -452,7 +442,6 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
 
     @media (max-width: 768px) {
       .hero-grid, .calc-grid { grid-template-columns: 1fr; }
-      .phone-mockup { height: 480px; }
     }
   </style>
 </head>
@@ -460,7 +449,7 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
 
   <!-- Top Bar -->
   <div class="top-bar">
-    <span>🔥 OFERTA DE LANZAMIENTO EXPIRA EN:</span>
+    <span>🔥 OFERTA Y CUPOS DISPONIBLES EXPIRAN EN:</span>
     <span class="countdown-timer" id="timer">14:59</span>
   </div>
 
@@ -468,41 +457,36 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
   <nav class="navbar">
     <div class="container nav-container">
       <div class="logo">TIKTOK<span>ADS</span></div>
-      <a href="#calculadora" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Simular ROI</a>
+      <a href="#checkout" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Acceso Inmediato</a>
     </div>
   </nav>
 
-  <!-- Hero con Simulador Interactivo -->
+  <!-- Hero Section con Lead Magnet Integration -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <span class="badge">SISTEMA COMPROBADO 2026</span>
         <h1>Escala tu Negocio con <span>TikTok Ads</span></h1>
         <p>Aprende a estructurar campañas rentables, dominar el algoritmo y crear anuncios virales que convierten desconocidos en clientes recurrentes.</p>
-        <a href="#calculadora" class="btn-primary">Calcular Mi Retorno</a>
+        
+        <div class="hero-buttons">
+          <a href="#checkout" class="btn-primary">Comprar Ahora ($47)</a>
+          <button class="btn-secondary" onclick="openLeadModal()">Desbloquear Clase 1 Gratis</button>
+        </div>
       </div>
 
-      <!-- Simulador de TikTok -->
-      <div class="phone-mockup">
-        <div class="phone-screen" id="phoneScreen" style="background-image: url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=600&auto=format&fit=crop');">
-          <div class="phone-content">
-            <div class="tiktok-header">
-              <span>Siguiendo</span>
-              <span style="border-bottom: 2px solid #fff;">Para ti</span>
-            </div>
-            
-            <div class="tiktok-body">
-              <div class="tiktok-author" id="ttAuthor">@ecom_master</div>
-              <div class="tiktok-desc" id="ttDesc">"Cómo logramos 4.2x ROAS en nuestra última campaña de e-commerce 🔥"</div>
-            </div>
-
-            <div class="tiktok-controls">
-              <button class="phone-btn active" onclick="changeTiktok(0)">Caso 1</button>
-              <button class="phone-btn" onclick="changeTiktok(1)">Caso 2</button>
-              <button class="phone-btn" onclick="changeTiktok(2)">Caso 3</button>
-            </div>
-          </div>
+      <!-- Lead Magnet Card / Clase Bloqueada -->
+      <div class="video-gate-card">
+        <h3>Masterclass Exclusiva</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">"Los 3 ganchos virales para duplicar tu CTR"</p>
+        
+        <div class="video-preview-box" id="videoContainer">
+          <div class="lock-icon">🔒</div>
+          <p style="font-size: 0.9rem; font-weight: 700;">Contenido Bloqueado</p>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Ingresa tu correo para ver la clase de 12 min</span>
         </div>
+
+        <button class="btn-primary" style="width: 100%; font-size: 0.9rem;" onclick="openLeadModal()">Ver Clase Gratuita</button>
       </div>
     </div>
   </section>
@@ -511,8 +495,8 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
   <section class="calculator-section" id="calculadora">
     <div class="container">
       <div class="calc-card">
-        <h2 style="text-align: center; margin-bottom: 0.5rem;">Calculadora de Ventas Estimadas</h2>
-        <p style="text-align: center; color: var(--text-muted);">Ajusta las variables para proyectar tus resultados aplicando nuestra metodología.</p>
+        <h2 style="text-align: center; margin-bottom: 0.5rem;">Simulador de Retorno de Inversión</h2>
+        <p style="text-align: center; color: var(--text-muted);">Proyecta tus resultados mensuales estimando tu presupuesto.</p>
 
         <div class="calc-grid">
           <div>
@@ -522,12 +506,12 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
             </div>
 
             <div class="calc-group">
-              <label>Ticket Promedio de Producto: <span id="valTicket">$25 USD</span></label>
+              <label>Precio de tu Producto: <span id="valTicket">$25 USD</span></label>
               <input type="range" min="10" max="200" value="25" class="range-slider" id="inputTicket">
             </div>
 
             <div class="calc-group">
-              <label>ROAS Estimado (Retorno): <span id="valRoas">3.5x</span></label>
+              <label>ROAS Estimado: <span id="valRoas">3.5x</span></label>
               <input type="range" min="1.5" max="8" step="0.1" value="3.5" class="range-slider" id="inputRoas">
             </div>
           </div>
@@ -538,11 +522,11 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
               <div class="amount" id="resSales">126 unidades</div>
             </div>
             <div class="res-box">
-              <h4>Facturación Mensual Proyectada</h4>
+              <h4>Facturación Proyectada</h4>
               <div class="amount highlight" id="resRevenue">$3,150 USD</div>
             </div>
             <div class="res-box">
-              <h4>Retorno Neto Estimado</h4>
+              <h4>Ganancia Neta Estimada</h4>
               <div class="amount" id="resProfit">$2,250 USD</div>
             </div>
           </div>
@@ -551,20 +535,73 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
     </div>
   </section>
 
-  <!-- Preguntas Frecuentes -->
-  <section class="faq-section container">
-    <h2 style="text-align: center; margin-bottom: 2rem;">Preguntas Frecuentes</h2>
+  <!-- Checkout Nativo / Pasarela de Pago Integrada -->
+  <section class="pricing-section" id="checkout">
+    <div class="container">
+      <div class="checkout-card">
+        <span class="badge">ACCESO COMPLETO</span>
+        <h2>TikTok Ads Mastery Pro</h2>
+        <div class="price-tag">$47 <span>$197</span></div>
 
-    <div class="faq-item">
-      <div class="faq-question">¿Cómo funciona la garantía? <span>+</span></div>
-      <div class="faq-answer">Tienes 7 días completos para probar la metodología. Si no estás satisfecho, te devolvemos el 100% de tu dinero sin preguntas.</div>
-    </div>
+        <form id="paymentForm" onsubmit="processPayment(event)">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" class="form-input" id="payName" placeholder="Juan Pérez" required>
+          </div>
 
-    <div class="faq-item">
-      <div class="faq-question">¿Necesito presupuestos altos de publicidad? <span>+</span></div>
-      <div class="faq-answer">No. Enseñamos a validar ángulos creativos desde $5 a $10 USD diarios antes de escalar.</div>
+          <div class="form-group">
+            <label>Correo Electrónico (donde recibirás el acceso)</label>
+            <input type="email" class="form-input" id="payEmail" placeholder="juan@ejemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Tarjeta de Crédito / Débito (Demo de Integración)</label>
+            <input type="text" class="form-input" id="payCard" placeholder="4532 •••• •••• 8892" required maxlength="19">
+          </div>
+
+          <button type="submit" class="btn-primary" id="payBtn" style="width: 100%; margin-top: 1rem;">
+            Pagar $47 y Obtener Acceso
+          </button>
+        </form>
+
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">
+          🔒 Pago encriptado de 256-bits. Garantía incondicional de 7 días.
+        </p>
+      </div>
     </div>
   </section>
+
+  <!-- MODAL CAPTURA DE LEADS (Lead Magnet) -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeLeadModal()">&times;</span>
+      <h3>Accede a la Clase Gratuita</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
+        Ingresa tus datos para desbloquear la clase instantáneamente y enviarte las plantillas a tu correo.
+      </p>
+
+      <form id="leadForm" onsubmit="submitLead(event)">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" class="form-input" id="leadName" placeholder="Tu nombre" required>
+        </div>
+
+        <div class="form-group">
+          <label>Correo Electrónico</label>
+          <input type="email" class="form-input" id="leadEmail" placeholder="tu@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono (WhatsApp)</label>
+          <input type="tel" class="form-input" id="leadPhone" placeholder="+52 55 1234 5678" required>
+        </div>
+
+        <button type="submit" class="btn-primary" id="leadBtn" style="width: 100%;">
+          Desbloquear Video Ahora
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Notification Toast -->
   <div class="toast-notification" id="toast">
@@ -577,116 +614,124 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 TikTok Ads Mastery Pro. Todos los derechos reservados.</p>
+    <p>&copy; 2026 TikTok Ads Mastery Pro. Plataforma optimizada con integración de backend.</p>
   </footer>
 
   <!-- ==========================================
-       6. JAVASCRIPT DE INTERACTIVIDAD (LEVEL 1)
+       JAVASCRIPT FUNCIONAL DE NIVEL 2
        ========================================== -->
   <script>
-    // 1. LÓGICA DE CALCULADORA DE ROI
+    // 1. SISTEMA DE CAPTURA DE LEADS Y DESBLOQUEO DE VIDEO
+    const leadModal = document.getElementById('leadModal');
+
+    function openLeadModal() {
+      leadModal.classList.add('active');
+    }
+
+    function closeLeadModal() {
+      leadModal.classList.remove('active');
+    }
+
+    function submitLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value;
+      const email = document.getElementById('leadEmail').value;
+      const phone = document.getElementById('leadPhone').value;
+      const leadBtn = document.getElementById('leadBtn');
+
+      // Feedback visual de carga
+      leadBtn.innerHTML = '<span class="spinner"></span> Registrando...';
+      leadBtn.disabled = true;
+
+      setTimeout(() => {
+        // Simular guardado de lead (Listo para enviar a la API de tu CRM/Backend)
+        const leadData = { name, email, phone, date: new Date().toISOString() };
+        localStorage.setItem('userLead', JSON.stringify(leadData));
+
+        leadBtn.innerHTML = '¡Desbloqueado!';
+        
+        setTimeout(() => {
+          closeLeadModal();
+          // Desbloquear video en la interfaz
+          const videoContainer = document.getElementById('videoContainer');
+          videoContainer.style.background = '#000';
+          videoContainer.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>';
+          alert(`¡Excelente ${name}! Tu acceso a la clase ha sido activado y tus recursos enviados a ${email}.`);
+        }, 500);
+      }, 1500);
+    }
+
+    // 2. PROCESAMIENTO SIMULADO DE PAGO (NATIVO/STRIPE/HOTMART)
+    function processPayment(e) {
+      e.preventDefault();
+      const payBtn = document.getElementById('payBtn');
+      const name = document.getElementById('payName').value;
+      const email = document.getElementById('payEmail').value;
+
+      payBtn.innerHTML = '<span class="spinner"></span> Procesando Pago Seguro...';
+      payBtn.disabled = true;
+
+      setTimeout(() => {
+        payBtn.style.background = 'var(--green-success)';
+        payBtn.innerHTML = '✓ ¡Pago Exitoso!';
+
+        setTimeout(() => {
+          alert(`🎉 ¡Felicidades ${name}! Tu pago ha sido procesado. Hemos enviado las credenciales de acceso de la plataforma a ${email}.`);
+          payBtn.innerHTML = 'Pagar $47 y Obtener Acceso';
+          payBtn.style.background = 'var(--red-primary)';
+          payBtn.disabled = false;
+        }, 800);
+      }, 2000);
+    }
+
+    // 3. CALCULADORA DE ROI
     const inputBudget = document.getElementById('inputBudget');
     const inputTicket = document.getElementById('inputTicket');
     const inputRoas = document.getElementById('inputRoas');
-
-    const valBudget = document.getElementById('valBudget');
-    const valTicket = document.getElementById('valTicket');
-    const valRoas = document.getElementById('valRoas');
-
-    const resSales = document.getElementById('resSales');
-    const resRevenue = document.getElementById('resRevenue');
-    const resProfit = document.getElementById('resProfit');
 
     function calculateROI() {
       const budget = parseFloat(inputBudget.value);
       const ticket = parseFloat(inputTicket.value);
       const roas = parseFloat(inputRoas.value);
 
-      valBudget.textContent = `$${budget} USD`;
-      valTicket.textContent = `$${ticket} USD`;
-      valRoas.textContent = `${roas}x`;
+      document.getElementById('valBudget').textContent = `$${budget} USD`;
+      document.getElementById('valTicket').textContent = `$${ticket} USD`;
+      document.getElementById('valRoas').textContent = `${roas}x`;
 
       const monthlyBudget = budget * 30;
       const monthlyRevenue = monthlyBudget * roas;
       const monthlySales = Math.floor(monthlyRevenue / ticket);
       const monthlyProfit = monthlyRevenue - monthlyBudget;
 
-      resSales.textContent = `${monthlySales.toLocaleString()} unidades`;
-      resRevenue.textContent = `$${monthlyRevenue.toLocaleString('en-US', {maximumFractionDigits: 0})} USD`;
-      resProfit.textContent = `$${monthlyProfit.toLocaleString('en-US', {maximumFractionDigits: 0})} USD`;
+      document.getElementById('resSales').textContent = `${monthlySales.toLocaleString()} unidades`;
+      document.getElementById('resRevenue').textContent = `$${monthlyRevenue.toLocaleString('en-US', {maximumFractionDigits: 0})} USD`;
+      document.getElementById('resProfit').textContent = `$${monthlyProfit.toLocaleString('en-US', {maximumFractionDigits: 0})} USD`;
     }
 
-    [inputBudget, inputTicket, inputRoas].forEach(input => {
-      input.addEventListener('input', calculateROI);
-    });
+    [inputBudget, inputTicket, inputRoas].forEach(i => i.addEventListener('input', calculateROI));
+    calculateROI();
 
-    calculateROI(); // Inicialización
-
-    // 2. SIMULADOR INTERACTIVO DE TIKTOK
-    const tiktokData = [
-      {
-        bg: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=600&auto=format&fit=crop",
-        author: "@ecom_master",
-        desc: "Cómo logramos 4.2x ROAS en nuestra última campaña de e-commerce 🔥"
-      },
-      {
-        bg: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&auto=format&fit=crop",
-        author: "@agencia_growth",
-        desc: "Estructura del hook perfecto para captar la atención en 3 segundos ⚡"
-      },
-      {
-        bg: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop",
-        author: "@scale_fast",
-        desc: "Pasamos de $10 a $500 diarios en presupuesto publicitario sin perder margen 🚀"
-      }
-    ];
-
-    function changeTiktok(index) {
-      const screen = document.getElementById('phoneScreen');
-      const author = document.getElementById('ttAuthor');
-      const desc = document.getElementById('ttDesc');
-      const buttons = document.querySelectorAll('.phone-btn');
-
-      screen.style.backgroundImage = `url('${tiktokData[index].bg}')`;
-      author.textContent = tiktokData[index].author;
-      desc.textContent = tiktokData[index].desc;
-
-      buttons.forEach((btn, i) => {
-        btn.classList.toggle('active', i === index);
-      });
-    }
-
-    // 3. PRUEBA SOCIAL DINÁMICA (LIVE SALES TOAST)
+    // 4. NOTIFICACIONES DE COMPRAS EN VIVO (TOASTS)
     const buyers = [
       { name: "Sonia M. (Colombia)", time: "hace 1 min", initials: "SM" },
       { name: "David K. (Chile)", time: "hace 3 min", initials: "DK" },
-      { name: "Andrés P. (México)", time: "hace 5 min", initials: "AP" },
-      { name: "Lucía R. (Argentina)", time: "hace 2 min", initials: "LR" }
+      { name: "Andrés P. (México)", time: "hace 5 min", initials: "AP" }
     ];
 
     const toast = document.getElementById('toast');
-    const toastName = document.getElementById('toastName');
-    const toastAction = document.getElementById('toastAction');
-    const toastAvatar = document.getElementById('toastAvatar');
-
     function showToast() {
       const randomBuyer = buyers[Math.floor(Math.random() * buyers.length)];
-      toastName.textContent = randomBuyer.name;
-      toastAction.textContent = `Se acaba de inscribir al curso • ${randomBuyer.time}`;
-      toastAvatar.textContent = randomBuyer.initials;
+      document.getElementById('toastName').textContent = randomBuyer.name;
+      document.getElementById('toastAction').textContent = `Compró el acceso Pro • ${randomBuyer.time}`;
+      document.getElementById('toastAvatar').textContent = randomBuyer.initials;
 
       toast.classList.add('show');
-
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 4000);
+      setTimeout(() => toast.classList.remove('show'), 4000);
     }
 
-    // Disparar cada 9 segundos
-    setInterval(showToast, 9000);
-    setTimeout(showToast, 3000); // Primera ejecución a los 3s
+    setInterval(showToast, 10000);
 
-    // 4. TEMPORIZADOR Y FAQS
+    // 5. TEMPORIZADOR DE CONVERSIÓN
     let duration = 15 * 60;
     const timerDisplay = document.getElementById('timer');
     setInterval(() => {
@@ -695,14 +740,6 @@ He integrado los tres componentes dinámicos en un solo archivo `index.html`:
       timerDisplay.textContent = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
       if (--duration < 0) duration = 15 * 60;
     }, 1000);
-
-    document.querySelectorAll('.faq-item').forEach(item => {
-      item.querySelector('.faq-question').addEventListener('click', () => {
-        item.classList.toggle('active');
-      });
-    });
   </script>
 </body>
 </html>
-
-```
